@@ -65,11 +65,10 @@
      runManager->Initialize();
 
      // Initialize visualization
-    // Omit Visualization
-    /*
+    
      auto visManager = new G4VisExecutive;
      visManager->Initialize();
-    */
+    
 
      // Get the pointer to the User Interface manager
      auto UImanager = G4UImanager::GetUIpointer();
@@ -83,8 +82,6 @@
 */
 		 
 	// Process macro or start UI session
-    // Omit Visualization
-    /*
      if (ui)
      {
          // interactive mode
@@ -99,19 +96,7 @@
          G4String filename = argv[1];
          UImanager->ApplyCommand(command + filename);
      }
-    */
-//Added to omit visualization 
-if (argc == 1) {
-		 G4String command = "/control/execute run.mac";
-		 UImanager->ApplyCommand(command);
-	 }
-	 else{
-		 G4String command = "/control/execute ";
-		 G4String filename = argv[1];
-		 UImanager->ApplyCommand(command+filename);
-	 }
-
-
+ 
      // Job termination
      // Free the store: user actions, physics_list and detector_description are
      // owned and deleted by the run manager, so they should not be deleted

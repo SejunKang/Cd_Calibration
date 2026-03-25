@@ -11,8 +11,12 @@
 #include "G4SDParticleFilter.hh"
 #include "G4Colour.hh"
 #include "G4VisAttributes.hh"
+#include "G4SubtractionSolid.hh"
+#include "G4LogicalBorderSurface.hh"
+#include "G4OpBoundaryProcess.hh"
 DetectorConstruction::DetectorConstruction() : G4VUserDetectorConstruction()
-{}
+{
+}
 
 DetectorConstruction::~DetectorConstruction()
 {
@@ -24,11 +28,16 @@ G4VPhysicalVolume *DetectorConstruction::Construct()
 
 	auto matPlastic = nist -> FindOrBuildMaterial("G4_PLASTIC_SC_VINYLTOLUENE");
 
-    auto matPMT = nist-> FindOrBuildMaterial("G4_Pyrex_Glass");
+    auto matShell = nist-> FindOrBuildMaterial("G4_Pyrex_Glass");
 
-    //auto matFoil = nist -> FindOrBuildMaterial("G4_Al");
+	std::vector<G4String> elPMT = {"K", "Cs", "Sb"};
+	std::vector<G4int> nPMT = {2, 1, 1};
 
-//===== Optical Properties ====================================
+	auto matPMT = nist -> ConstructNewMaterial("matPMT", elPMT, nPMT, 4.2 *g/cm3);
+	auto matScreen = nist -> FindOrBuildMaterial("G4_Al");
+	auto matFoil = nist -> FindOrBuildMaterial("G4_Al");
+
+	//===== Optical Properties ====================================
 	std::vector <G4double> energy = {2.480 * eV, 2.485 * eV, 2.490 * eV, 2.495 * eV, 2.500 * eV, 2.505 * eV, 2.510 * eV, 2.515 * eV, 2.520 * eV, 2.525 * eV,
 	                                      2.530 * eV, 2.536 * eV, 2.541 * eV, 2.546 * eV, 2.551 * eV, 2.557 * eV, 2.562 * eV, 2.567 * eV, 2.572 * eV, 2.578 * eV,
 	                                      2.583 * eV, 2.589 * eV, 2.594 * eV, 2.599 * eV, 2.605 * eV, 2.610 * eV, 2.616 * eV, 2.621 * eV, 2.627 * eV, 2.633 * eV,
@@ -40,7 +49,7 @@ G4VPhysicalVolume *DetectorConstruction::Construct()
 	                                      2.952 * eV, 2.959 * eV, 2.966 * eV, 2.973 * eV, 2.981 * eV, 2.988 * eV, 2.995 * eV, 3.002 * eV, 3.010 * eV, 3.017 * eV,
 	                                      3.024 * eV, 3.032 * eV, 3.039 * eV, 3.047 * eV, 3.054 * eV, 3.062 * eV, 3.069 * eV, 3.077 * eV, 3.084 * eV, 3.092 * eV,
 	                                      3.100 * eV, 3.108 * eV, 3.115 * eV, 3.123 * eV, 3.131 * eV, 3.139 * eV};
-	std::vector <G4double> rindexmatPlastic = {1.58, 1.58, 1.58, 1.58, 1.58, 1.58, 1.58, 1.58, 1.58, 1.58, 
+	std::vector <G4double> rindexmatPlastic = {1.58, 1.58, 1.58, 1.58, 1.58, 1.58, 1.58, 1.58, 1.58, 
 	                                1.58, 1.58, 1.58, 1.58, 1.58, 1.58, 1.58, 1.58, 1.58, 1.58,
 	                                1.58, 1.58, 1.58, 1.58, 1.58, 1.58, 1.58, 1.58, 1.58, 1.58,
 	                                1.58, 1.58, 1.58, 1.58, 1.58, 1.58, 1.58, 1.58, 1.58, 1.58,
@@ -50,7 +59,7 @@ G4VPhysicalVolume *DetectorConstruction::Construct()
 	                                1.58, 1.58, 1.58, 1.58, 1.58, 1.58, 1.58, 1.58, 1.58, 1.58,
 	                                1.58, 1.58, 1.58, 1.58, 1.58, 1.58, 1.58, 1.58, 1.58, 1.58,
 	                                1.58, 1.58, 1.58, 1.58, 1.58, 1.58, 1.58, 1.58, 1.58, 1.58,
-	                                1.58, 1.58, 1.58, 1.58, 1.58, 1.58};
+	                                1.58, 1.58, 1.58, 1.58, 1.58, 1.58, 1.58};
 	std::vector <G4double> rindexWorld = {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
 	                                 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
 	                                 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
@@ -63,6 +72,18 @@ G4VPhysicalVolume *DetectorConstruction::Construct()
 	                                 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
 	                                 1.0, 1.0, 1.0, 1.0, 1.0, 1.0};
 
+	std::vector <G4double> rindexGlass = {1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47,	
+	                                 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47,
+	                                 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47,
+	                                 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47,
+	                                 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47,
+	                                 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47,
+	                                 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47,
+	                                 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47,
+	                                 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47,
+	                                 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47, 1.47,
+	                                 1.47, 1.47, 1.47, 1.47, 1.47, 1.47};
+
 	std::vector <G4double> reflectivity = {0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,
                                 0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,
                                 0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,
@@ -74,6 +95,55 @@ G4VPhysicalVolume *DetectorConstruction::Construct()
                                 0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,
                                 0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,
                                 0.9,0.9,0.9,0.9,0.9,0.9};
+
+	std::vector <G4double> reflGlass = {0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04,	
+	                                 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04,
+	                                 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04,
+	                                 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04,
+	                                 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04,
+	                                 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04,
+	                                 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04,
+	                                 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04,
+	                                 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04,
+	                                 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04,
+	                                 0.04, 0.04, 0.04, 0.04, 0.04, 0.04};
+
+	std::vector <G4double> transGlass = {0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,
+                                0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,
+                                0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,
+                                0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,
+                                0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,
+                                0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,
+                                0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,
+                                0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,
+                                0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,
+                                0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,
+                                0.9,0.9,0.9,0.9,0.9,0.9};
+
+
+	std::vector <G4double> Screen_refl = {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+	                                 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+	                                 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+	                                 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+	                                 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+	                                 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+	                                 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+	                                 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+	                                 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+	                                 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+	                                 1.0, 1.0, 1.0, 1.0, 1.0, 1.0};
+
+	std::vector <G4double> Foil_refl = {0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99,	
+	                                 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99,
+	                                 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99,
+	                                 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99,
+	                                 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99,
+	                                 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99,
+	                                 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99,
+	                                 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99,
+	                                 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99,
+	                                 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99,
+	                                 0.99, 0.99, 0.99, 0.99, 0.99, 0.99};
 
 //===== Scintillator Properties ===============================
 
@@ -97,14 +167,11 @@ G4VPhysicalVolume *DetectorConstruction::Construct()
 	//  mptmatPlastic -> AddProperty("ABSLENGTH", energy, absorption);
 
 	mptmatPlastic -> AddProperty("SCINTILLATIONCOMPONENT1", energy, scint);
-	//mptmatPlastic -> AddProperty("SCINTILLATIONCOMPONENT2", energy, scint,2);
 	mptmatPlastic -> AddConstProperty("SCINTILLATIONYIELD", 10000./MeV);
 	mptmatPlastic -> AddConstProperty("RESOLUTIONSCALE", 1.0);
-	mptmatPlastic -> AddConstProperty("SCINTILLATIONTIMECONSTANT1", 20. *ns);
-	//mptmatPlastic -> AddConstProperty("SCINTILLATIONTIMECONSTANT2", 45. *ns);
-	//mptmatPlastic -> AddConstProperty("SCINTILLATIONYIELD", 1.0);
-	//mptmatPlastic -> AddConstProperty("SCINTILLATIONYIELD2", 0.0);
-
+	mptmatPlastic -> AddConstProperty("SCINTILLATIONRISETIME1", 0.9 *ns);
+	mptmatPlastic -> AddConstProperty("SCINTILLATIONTIMECONSTANT1", 2.1 *ns);
+	
 	matPlastic->SetMaterialPropertiesTable(mptmatPlastic);
     
 //===== World Properties ========================================
@@ -117,66 +184,142 @@ G4VPhysicalVolume *DetectorConstruction::Construct()
 	WorldMat -> SetMaterialPropertiesTable(mptWorld);
 
 // === World ======================================================
-	auto WorldSize = 3.5 *m;
+	auto WorldSize = 2.0 *m;
 	G4Box *SolidWorld = new G4Box("SolidWorld", 0.5*WorldSize, 0.5*WorldSize, 0.5*WorldSize);
 	G4LogicalVolume *WorldLV = new G4LogicalVolume(SolidWorld, WorldMat, "LogicalWorld");
-
 	G4VPhysicalVolume *WorldPV = new G4PVPlacement(0, G4ThreeVector(), WorldLV, "PhysicalWorld",0,false,0,true);
-
+/*
  // Scintillator ==================================================
 
      auto ScintPos = G4ThreeVector(0.,0.,0.);
      auto ScintSol = new G4Box("ScintSol", 25. *mm, 750. *mm, 25. *mm);
      auto ScintLV = new G4LogicalVolume(ScintSol, matPlastic, "ScintLV");
      auto ScintPV = new G4PVPlacement(nullptr, ScintPos, ScintLV, "ScintPV", WorldLV, false, 0);
+*/
+ // PMT Shell =========================================================
+ 
+	/*
+	//auto ShellSol = new G4Box("ShellSol", 25. *mm, 50 *mm , 25. *mm);
+	auto ShellSol1 = new G4Tubs("ShellSol1", 0. , 26*mm, 50 *mm, 0*deg, 360*deg);
+	auto ShellSol2 = new G4Tubs("ShellSol2", 0. , 25*mm, 49 *mm, 0*deg, 360*deg);
+	G4SubtractionSolid *ShellSol = new G4SubtractionSolid("ShellSol", ShellSol1, ShellSol2);
+    auto ShellLog = new G4LogicalVolume(ShellSol, matShell, "ShellLog");
+    ShellLog -> SetVisAttributes(new G4VisAttributes(G4Colour::Blue()));
+	G4RotationMatrix *rot = new G4RotationMatrix();
+	rot -> rotateX(90 *deg);
+	rot -> rotateY(0 *deg);
+	rot -> rotateZ(0 *deg); 
+    auto ShellPhy = new G4PVPlacement(rot, G4ThreeVector(0., 800 *mm,0.), ShellLog, "ShellPhy" ,ScintLV ,false,0);
+*/
+// Unified volume ====================================================================================
 
- // Aluminum Foil =====================================================
-    /*auto FoilPos = G4ThreeVector(0.,0.,-25 *mm);
-    auto FoilSol = new G4Box("FoilSol", 25. *mm, 750 *mm, 0.016 *mm);
-    auto FoilLog = new G4LogicalVolume(FoilSol, matFoil, "FoilLog");
-    FoilLog -> SetVisAttributes(new G4VisAttributes(G4Colour::Grey));
-    auto FoilPV = new G4PVPlacement(nullptr, FoilPos, FoilLog, "FoilPV", ScintLV, false,0);*/
+  	G4MaterialPropertiesTable *mptGlass = new G4MaterialPropertiesTable();
+	mptGlass -> AddProperty("RINDEX", energy, rindexGlass);
+	mptGlass -> AddProperty("REFLECTIVITY", energy, reflGlass);
+	mptGlass -> AddProperty("TRANSMITTANCE", energy, transGlass);
+	matShell -> SetMaterialPropertiesTable(mptGlass);
 
-//PMT =========================================================
-    auto PMTSol = new G4Tubs("PMTSol", 0*mm, 25*mm, 50 *mm, 0*deg, 360*deg);
-    auto PMTLog = new G4LogicalVolume(PMTSol, matPMT, "PMTLog");
-    PMTLog -> SetVisAttributes(new G4VisAttributes(G4Colour::Blue()));
+	G4Box *ScintSol = new G4Box("ScintSol", 25. *mm, 750. *mm, 25. *mm);
+	G4Tubs *ShellSol = new G4Tubs("ShellSol", 0. , 26. *mm, 50 *mm, 0. *deg, 360. *deg);
+
 	G4RotationMatrix *rot = new G4RotationMatrix();
 	rot -> rotateX(90 *deg);
 	rot -> rotateY(0 *deg);
 	rot -> rotateZ(0 *deg);
-    auto PMTPhy = new G4PVPlacement(rot, G4ThreeVector(0., 800 *mm,0.), PMTLog, "PMTPhy" ,WorldLV ,false,0);
+	G4UnionSolid *USol = new G4UnionSolid("USol", ScintSol, ShellSol, rot, G4ThreeVector(0., 800 *mm, 0.));
+	
+	G4Region *ShellR = new G4Region("ShellR");
 
-// Optical Surface ================================================
+	G4LogicalVolume *ULog = new G4LogicalVolume(USol, matPlastic, "ULog");
+	G4LogicalVolume *ShellLog = new G4LogicalVolume(ShellSol, matShell, "ShellLog");
+
+	ShellLog -> SetRegion(ShellR);
+	ShellR -> AddRootLogicalVolume(ShellLog);
+
+	G4PVPlacement *UPhy = new G4PVPlacement(nullptr, G4ThreeVector(0.,0.,0.), ULog, "UPhy",WorldLV, false, 0);
+
+// Photocathode ========================================================================================
+    auto PMTSol = new G4Tubs("PMTSol", 0*mm, 23*mm, 0.5 *mm, 0*deg, 360*deg);
+    auto PMTLog = new G4LogicalVolume(PMTSol, matPMT, "PMTLog");
+    PMTLog -> SetVisAttributes(new G4VisAttributes(G4Colour::Yellow()));
+    auto PMTPhy = new G4PVPlacement(rot, G4ThreeVector(0., 753.5 *mm, 0.), PMTLog, "PMTPhy" ,ULog ,false,0);
+
+	G4MaterialPropertiesTable *mptScreen = new G4MaterialPropertiesTable();
+	mptScreen -> AddProperty("REFLECTIVITY", energy, Screen_refl);
+	matScreen -> SetMaterialPropertiesTable(mptScreen);
+
+	auto ScreenSol = new G4Tubs("ScreenSol", 0*mm, 25*mm, 0.5 *mm, 0*deg, 360*deg);
+    auto ScreenLog = new G4LogicalVolume(ScreenSol, matScreen, "ScrenLog");
+	ScreenLog -> SetVisAttributes(new G4VisAttributes(G4Colour::Grey()));
+    auto ScreenPhy = new G4PVPlacement(rot, G4ThreeVector(0., 754.5 *mm, 0.), ScreenLog, "ScreenPhy" ,ULog ,false,0);
+
+// Foil ==============================================================================================
+	G4MaterialPropertiesTable *mptFoil = new G4MaterialPropertiesTable();
+	mptFoil -> AddProperty("REFLECTIVITY", energy, Foil_refl);
+	matFoil -> SetMaterialPropertiesTable(mptFoil);
+	
+	G4Box *OutFoil =  new G4Box("OutFoil", 26.0 *mm, 750.25 *mm, 26.0 *mm);
+	G4Box *InFoil = new G4Box("InFoil", 25.5 *mm, 750. *mm, 25.5 *mm);
+	G4SubtractionSolid *FoilSol = new G4SubtractionSolid("FoilSol", OutFoil, InFoil, nullptr, G4ThreeVector(0., 0.25 *mm, 0.));
+	G4LogicalVolume *FoilLog = new G4LogicalVolume(FoilSol, matFoil, "FoilLog");
+	G4PVPlacement *FoilPhy = new G4PVPlacement(nullptr, G4ThreeVector(0.,-0.25 *mm,0.), FoilLog, "FoilPhy", WorldLV, false, 0);
+
+	G4Box *UpFoilUncut = new G4Box("UpFoilUncut", 25. *mm, 0.25 *mm, 25. *mm);
+	G4Tubs *FoilCutter = new G4Tubs("FoilCutter", 0., 26. *mm, 0.25 *mm, 0. *deg, 360. *deg);
+	G4SubtractionSolid *UpFoilSol = new G4SubtractionSolid("UpFoilSol", UpFoilUncut, FoilCutter);
+	G4LogicalVolume *UpFoilLog = new G4LogicalVolume(UpFoilSol, matFoil, "UpFoilLog");
+	G4PVPlacement *UpFoilPhy = new G4PVPlacement(nullptr, G4ThreeVector(0., 750.25 *mm, 0.), UpFoilLog, "UpFoilPhy", WorldLV, false, 0);
+
+// Optical Surface (Scintillator vs PMT Shell) ===========================================================
+/*
+	G4OpticalSurface* PMTSurf = new G4OpticalSurface("PMTSurf");
+
+	G4LogicalBorderSurface* PLBS = new G4LogicalBorderSurface("PLBS", UPhy, ShellPhy2, PMTSurf);
+    
+	PMTSurf -> SetType(dielectric_dielectric);
+	PMTSurf -> SetModel(glisur);
+	PMTSurf -> SetFinish(polished);
+	*/
+// Optical Surface (Scintillator vs World) ================================================
 	G4OpticalSurface* OpSurface = new G4OpticalSurface("OpSurf");
-   // G4OpticalSurface* AlSurface = new G4OpticalSurface("AlSurf");
 
-	G4LogicalBorderSurface* LBS = new G4LogicalBorderSurface("OpLBS",ScintPV, WorldPV, OpSurface);
-    //G4LogicalBorderSurface* ALBS = new G4LogicalBorderSurface("AlLBS",FoilPV, WorldPV, AlSurface);
-
+	G4LogicalBorderSurface* LBS = new G4LogicalBorderSurface("OpLBS",UPhy, FoilPhy, OpSurface);
+    G4LogicalBorderSurface* LBS2 = new G4LogicalBorderSurface("OpLBS",UPhy, UpFoilPhy, OpSurface);
+	
 	OpSurface -> SetType(dielectric_dielectric);
-	OpSurface -> SetModel(glisur);
+	OpSurface -> SetModel(unified);
 	OpSurface -> SetFinish(polished);
+	//OpSurface -> SetSigmaAlpha(0.0081);
+	
+	
+	/*
+	OpSurface -> SetType(dielectric_metal);
+	OpSurface -> SetModel(unified);
+	//OpSurface -> SetModel(glisur);
+	OpSurface -> SetFinish(polished);
+	*/
+    G4double ephoton[19] = {1.554 *eV, 1.6 *eV, 1.701 *eV, 1.806 *eV, 1.938 *eV, 2.074 *eV, 2.227 *eV, 
+							2.409 *eV, 2.606 *eV, 2.848 *eV, 3.226 *eV, 3.388 *eV, 3.543 *eV, 3.721 *eV, 
+							3.872 *eV, 4.128 *eV, 4.349 *eV, 4.608 *eV, 4.959 *eV};
 
-    //AlSurface -> SetType(dielectric_metal);
-    //AlSurface -> SetModel(glisur)
-    //AlSurface -> SetFinish(polished);    
+	G4double Surf_reflectivity[19] = {0.7563, 0.7792, 0.8167, 0.8438, 0.8729, 0.8938, 0.9125, 0.9292, 
+									  0.9438, 0.9458, 0.9542, 0.9542, 0.9521, 0.95, 0.9438, 0.9333, 
+									  0.9313, 0.9229, 0.9125};
 
-    G4double ephoton[2] = { 2.480 * eV, 3.139 * eV };
-	//G4double Surf_rindex[2] = { 1.35, 1.4 };
-	G4double Surf_reflectivity[2] = { 0.95, 0.95 };
-	G4double Surf_efficiency[2] = { 0.8, 1.0 };
+    //G4double Surf_reflectivity[19] = {0.95, 0.95, 0.95, 0.95, 0.97, 0.97, 0.97, 0.97, 0.97, 0.97, 0.97, 0.97, 0.97, 0.97, 0.97, 0.97, 0.97, 0.97, 0.97};
+
+    G4double Backscatter[19] = {0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01};
+
 
 	G4MaterialPropertiesTable *SMPT = new G4MaterialPropertiesTable();
 
-	//SMPT -> AddProperty("RINDEX", ephoton, Surf_rindex, 2);
-	SMPT -> AddProperty("REFLECTIVITY", ephoton, Surf_reflectivity, 2);
-	SMPT -> AddProperty("EFFICIENCY", ephoton, Surf_efficiency, 2);
+	SMPT -> AddProperty("REFLECTIVITY", ephoton, Surf_reflectivity, 19);
+//	SMPT -> AddProperty("BACKSCATTERCONSTANT", ephoton, Backscatter, 19);
 
 
-	OpSurface -> SetMaterialPropertiesTable(SMPT);
-    //AlSurface -> SetMaterialPropertiesTable(SMPT);
-return WorldPV;
+	//OpSurface -> SetMaterialPropertiesTable(SMPT);
+	
+ return WorldPV;
 
 }
 

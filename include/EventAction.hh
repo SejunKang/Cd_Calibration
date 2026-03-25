@@ -16,10 +16,10 @@ public:
 	void AddCeren();
 
     // Figure out who the primary is
-    void SetPrimaryName(G4String pname);
-    void SetPrimaryEnergy(G4double kei);
-    void SetPrimaryFound();
-    G4bool GetPrimaryFound();
+    //void SetPrimaryName(G4String pname);
+    //void SetPrimaryEnergy(G4double kei);
+    //void SetPrimaryFound();
+    //G4bool GetPrimaryFound();
 
     // Collect dEdx
     void AddOp();
@@ -32,9 +32,9 @@ public:
 	G4int m_NScint;
 	G4int m_NCeren;
 
-    G4String m_PName;
-    G4double m_KEi;
-    G4bool m_PFound;
+    //G4String m_PName;
+    //G4double m_KEi;
+    //G4bool m_PFound;
 
     G4int m_NOp;
     G4double m_DeltaE;
