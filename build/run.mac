@@ -1,0 +1,8 @@
+#Running in batch mode without graphic
+#Can be executed in UI using /control/execute run.mac
+
+/run/initialize
+
+#1000 X-ray beams
+/run/beamOn 1000
+

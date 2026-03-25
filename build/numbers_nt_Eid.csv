@@ -1,0 +1,6 @@
+#class tools::wcsv::ntuple
+#title Eid to delete
+#separator 44
+#vector_separator 59
+#column int ENofEvent
+1

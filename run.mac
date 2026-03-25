@@ -1,7 +1,8 @@
-# Can be run in batch, without graphic
-# or interactively: Idle> /control/execute run.mac
+#Running in batch mode without graphic
+#Can be executed in UI using /control/execute run.mac
 
 /run/initialize
-/run/verbose 0
+
+#1000 X-ray beams
 /run/beamOn 1000
 
