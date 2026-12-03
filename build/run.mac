@@ -1,5 +1,0 @@
-/process/had/rdm/thresholdForVeryLongDecayTime 10000 year
-/run/initialize
-/gun/zpos POS
-/analysis/setFileName output_POS.root
-/run/beamOn NUM
