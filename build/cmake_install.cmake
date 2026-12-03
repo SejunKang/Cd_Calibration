@@ -1,4 +1,4 @@
-# Install script for directory: /home/sejunkang/calib
+# Install script for directory: /home/sejunkang/new_calib
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -50,5 +50,5 @@ endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
-file(WRITE "/home/sejunkang/calib/build/${CMAKE_INSTALL_MANIFEST}"
+file(WRITE "/home/sejunkang/new_calib/build/${CMAKE_INSTALL_MANIFEST}"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")

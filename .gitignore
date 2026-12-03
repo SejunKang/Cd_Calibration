@@ -1,0 +1,8 @@
+*.root
+*~
+*.swp
+.*.sw?
+
+build/*
+!build/Addup.cc
+!build/*.sh

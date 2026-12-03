@@ -1,11 +1,14 @@
 CMakeFiles/calib.dir/src/PrimaryGeneratorAction.cc.o: \
- /home/sejunkang/calib/src/PrimaryGeneratorAction.cc \
+ /home/sejunkang/new_calib/src/PrimaryGeneratorAction.cc \
  /usr/include/stdc-predef.h \
- /home/sejunkang/calib/include/PrimaryGeneratorAction.hh \
- /program/geant4/11.3.2/include/Geant4/G4VUserPrimaryGeneratorAction.hh \
- /program/geant4/11.3.2/include/Geant4/G4Event.hh /usr/include/c++/11/set \
- /usr/include/c++/11/bits/stl_tree.h \
- /usr/include/c++/11/bits/stl_algobase.h \
+ /program/geant4/11.3.2/include/Geant4/G4MuonMinus.hh \
+ /program/geant4/11.3.2/include/Geant4/G4ParticleDefinition.hh \
+ /program/geant4/11.3.2/include/Geant4/G4PDefManager.hh \
+ /program/geant4/11.3.2/include/Geant4/G4AutoLock.hh \
+ /program/geant4/11.3.2/include/Geant4/G4Threading.hh \
+ /program/geant4/11.3.2/include/Geant4/G4Types.hh \
+ /program/geant4/11.3.2/include/Geant4/G4GlobalConfig.hh \
+ /usr/include/c++/11/complex \
  /usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/os_defines.h \
  /usr/include/features.h /usr/include/features-time64.h \
@@ -17,46 +20,8 @@ CMakeFiles/calib.dir/src/PrimaryGeneratorAction.cc.o: \
  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/cpu_defines.h \
  /usr/include/c++/11/pstl/pstl_config.h \
- /usr/include/c++/11/bits/functexcept.h \
- /usr/include/c++/11/bits/exception_defines.h \
  /usr/include/c++/11/bits/cpp_type_traits.h \
- /usr/include/c++/11/ext/type_traits.h \
- /usr/include/c++/11/ext/numeric_traits.h \
- /usr/include/c++/11/bits/stl_pair.h /usr/include/c++/11/bits/move.h \
- /usr/include/c++/11/type_traits \
- /usr/include/c++/11/bits/stl_iterator_base_types.h \
- /usr/include/c++/11/bits/stl_iterator_base_funcs.h \
- /usr/include/c++/11/bits/concept_check.h \
- /usr/include/c++/11/debug/assertions.h \
- /usr/include/c++/11/bits/stl_iterator.h \
- /usr/include/c++/11/bits/ptr_traits.h /usr/include/c++/11/debug/debug.h \
- /usr/include/c++/11/bits/predefined_ops.h \
- /usr/include/c++/11/bits/allocator.h \
- /usr/include/x86_64-linux-gnu/c++/11/bits/c++allocator.h \
- /usr/include/c++/11/ext/new_allocator.h /usr/include/c++/11/new \
- /usr/include/c++/11/bits/exception.h \
- /usr/include/c++/11/bits/memoryfwd.h \
- /usr/include/c++/11/bits/stl_function.h \
- /usr/include/c++/11/backward/binders.h \
- /usr/include/c++/11/ext/alloc_traits.h \
- /usr/include/c++/11/bits/alloc_traits.h \
- /usr/include/c++/11/bits/stl_construct.h \
- /usr/include/c++/11/ext/aligned_buffer.h \
- /usr/include/c++/11/bits/node_handle.h \
- /usr/include/c++/11/bits/stl_set.h /usr/include/c++/11/initializer_list \
- /usr/include/c++/11/bits/stl_multiset.h \
- /usr/include/c++/11/bits/range_access.h \
- /usr/include/c++/11/bits/erase_if.h /usr/include/c++/11/map \
- /usr/include/c++/11/bits/stl_map.h /usr/include/c++/11/tuple \
- /usr/include/c++/11/utility /usr/include/c++/11/bits/stl_relops.h \
- /usr/include/c++/11/array /usr/include/c++/11/bits/uses_allocator.h \
- /usr/include/c++/11/bits/invoke.h \
- /usr/include/c++/11/bits/stl_multimap.h \
- /program/geant4/11.3.2/include/Geant4/globals.hh \
- /program/geant4/11.3.2/include/Geant4/G4ios.hh \
- /program/geant4/11.3.2/include/Geant4/G4Types.hh \
- /program/geant4/11.3.2/include/Geant4/G4GlobalConfig.hh \
- /usr/include/c++/11/complex /usr/include/c++/11/cmath \
+ /usr/include/c++/11/ext/type_traits.h /usr/include/c++/11/cmath \
  /usr/include/math.h \
  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
  /usr/include/x86_64-linux-gnu/bits/types.h \
@@ -102,7 +67,20 @@ CMakeFiles/calib.dir/src/PrimaryGeneratorAction.cc.o: \
  /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
  /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h /usr/include/alloca.h \
  /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
- /usr/include/c++/11/bits/specfun.h /usr/include/c++/11/limits \
+ /usr/include/c++/11/bits/specfun.h \
+ /usr/include/c++/11/bits/stl_algobase.h \
+ /usr/include/c++/11/bits/functexcept.h \
+ /usr/include/c++/11/bits/exception_defines.h \
+ /usr/include/c++/11/ext/numeric_traits.h \
+ /usr/include/c++/11/bits/stl_pair.h /usr/include/c++/11/bits/move.h \
+ /usr/include/c++/11/type_traits \
+ /usr/include/c++/11/bits/stl_iterator_base_types.h \
+ /usr/include/c++/11/bits/stl_iterator_base_funcs.h \
+ /usr/include/c++/11/bits/concept_check.h \
+ /usr/include/c++/11/debug/assertions.h \
+ /usr/include/c++/11/bits/stl_iterator.h \
+ /usr/include/c++/11/bits/ptr_traits.h /usr/include/c++/11/debug/debug.h \
+ /usr/include/c++/11/bits/predefined_ops.h /usr/include/c++/11/limits \
  /usr/include/c++/11/tr1/gamma.tcc \
  /usr/include/c++/11/tr1/special_function_util.h \
  /usr/include/c++/11/tr1/bessel_function.tcc \
@@ -117,18 +95,20 @@ CMakeFiles/calib.dir/src/PrimaryGeneratorAction.cc.o: \
  /usr/include/c++/11/tr1/riemann_zeta.tcc /usr/include/c++/11/sstream \
  /usr/include/c++/11/istream /usr/include/c++/11/ios \
  /usr/include/c++/11/iosfwd /usr/include/c++/11/bits/stringfwd.h \
- /usr/include/c++/11/bits/postypes.h /usr/include/c++/11/cwchar \
- /usr/include/wchar.h /usr/lib/gcc/x86_64-linux-gnu/11/include/stdarg.h \
+ /usr/include/c++/11/bits/memoryfwd.h /usr/include/c++/11/bits/postypes.h \
+ /usr/include/c++/11/cwchar /usr/include/wchar.h \
+ /usr/lib/gcc/x86_64-linux-gnu/11/include/stdarg.h \
  /usr/include/x86_64-linux-gnu/bits/wchar.h \
  /usr/include/x86_64-linux-gnu/bits/types/wint_t.h \
  /usr/include/x86_64-linux-gnu/bits/types/mbstate_t.h \
  /usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h \
  /usr/include/x86_64-linux-gnu/bits/types/__FILE.h \
  /usr/include/x86_64-linux-gnu/bits/types/FILE.h \
- /usr/include/c++/11/exception /usr/include/c++/11/bits/exception_ptr.h \
+ /usr/include/c++/11/exception /usr/include/c++/11/bits/exception.h \
+ /usr/include/c++/11/bits/exception_ptr.h \
  /usr/include/c++/11/bits/cxxabi_init_exception.h \
  /usr/include/c++/11/typeinfo /usr/include/c++/11/bits/hash_bytes.h \
- /usr/include/c++/11/bits/nested_exception.h \
+ /usr/include/c++/11/new /usr/include/c++/11/bits/nested_exception.h \
  /usr/include/c++/11/bits/char_traits.h /usr/include/c++/11/cstdint \
  /usr/lib/gcc/x86_64-linux-gnu/11/include/stdint.h /usr/include/stdint.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
@@ -154,9 +134,19 @@ CMakeFiles/calib.dir/src/PrimaryGeneratorAction.cc.o: \
  /usr/include/x86_64-linux-gnu/c++/11/bits/atomic_word.h \
  /usr/include/x86_64-linux-gnu/sys/single_threaded.h \
  /usr/include/c++/11/bits/locale_classes.h /usr/include/c++/11/string \
+ /usr/include/c++/11/bits/allocator.h \
+ /usr/include/x86_64-linux-gnu/c++/11/bits/c++allocator.h \
+ /usr/include/c++/11/ext/new_allocator.h \
  /usr/include/c++/11/bits/ostream_insert.h \
  /usr/include/c++/11/bits/cxxabi_forced.h \
- /usr/include/c++/11/bits/basic_string.h /usr/include/c++/11/string_view \
+ /usr/include/c++/11/bits/stl_function.h \
+ /usr/include/c++/11/backward/binders.h \
+ /usr/include/c++/11/bits/range_access.h \
+ /usr/include/c++/11/initializer_list \
+ /usr/include/c++/11/bits/basic_string.h \
+ /usr/include/c++/11/ext/alloc_traits.h \
+ /usr/include/c++/11/bits/alloc_traits.h \
+ /usr/include/c++/11/bits/stl_construct.h /usr/include/c++/11/string_view \
  /usr/include/c++/11/bits/functional_hash.h \
  /usr/include/c++/11/bits/string_view.tcc \
  /usr/include/c++/11/ext/string_conversions.h /usr/include/c++/11/cstdlib \
@@ -190,19 +180,28 @@ CMakeFiles/calib.dir/src/PrimaryGeneratorAction.cc.o: \
  /usr/include/c++/11/bits/istream.tcc \
  /usr/include/c++/11/bits/sstream.tcc \
  /program/geant4/11.3.2/include/Geant4/tls.hh \
+ /program/geant4/11.3.2/include/Geant4/globals.hh \
+ /program/geant4/11.3.2/include/Geant4/G4ios.hh \
  /usr/include/c++/11/iostream /usr/include/c++/11/algorithm \
+ /usr/include/c++/11/utility /usr/include/c++/11/bits/stl_relops.h \
  /usr/include/c++/11/bits/stl_algo.h \
  /usr/include/c++/11/bits/algorithmfwd.h \
  /usr/include/c++/11/bits/stl_heap.h \
  /usr/include/c++/11/bits/stl_tempbuf.h \
  /usr/include/c++/11/bits/uniform_int_dist.h \
  /usr/include/c++/11/pstl/glue_algorithm_defs.h \
- /usr/include/c++/11/functional /usr/include/c++/11/bits/refwrap.h \
+ /usr/include/c++/11/functional /usr/include/c++/11/tuple \
+ /usr/include/c++/11/array /usr/include/c++/11/bits/uses_allocator.h \
+ /usr/include/c++/11/bits/invoke.h /usr/include/c++/11/bits/refwrap.h \
  /usr/include/c++/11/bits/std_function.h \
- /usr/include/c++/11/unordered_map /usr/include/c++/11/bits/hashtable.h \
+ /usr/include/c++/11/unordered_map \
+ /usr/include/c++/11/ext/aligned_buffer.h \
+ /usr/include/c++/11/bits/hashtable.h \
  /usr/include/c++/11/bits/hashtable_policy.h \
  /usr/include/c++/11/bits/enable_special_members.h \
- /usr/include/c++/11/bits/unordered_map.h /usr/include/c++/11/vector \
+ /usr/include/c++/11/bits/node_handle.h \
+ /usr/include/c++/11/bits/unordered_map.h \
+ /usr/include/c++/11/bits/erase_if.h /usr/include/c++/11/vector \
  /usr/include/c++/11/bits/stl_uninitialized.h \
  /usr/include/c++/11/bits/stl_vector.h \
  /usr/include/c++/11/bits/stl_bvector.h \
@@ -232,35 +231,13 @@ CMakeFiles/calib.dir/src/PrimaryGeneratorAction.cc.o: \
  /usr/include/c++/11/bits/locale_facets_nonio.tcc \
  /usr/include/c++/11/bits/locale_conv.h \
  /usr/include/c++/11/bits/unique_ptr.h \
- /usr/include/c++/11/bits/quoted_string.h /usr/include/c++/11/mutex \
+ /usr/include/c++/11/bits/quoted_string.h /usr/include/c++/11/map \
+ /usr/include/c++/11/bits/stl_tree.h /usr/include/c++/11/bits/stl_map.h \
+ /usr/include/c++/11/bits/stl_multimap.h /usr/include/c++/11/mutex \
  /usr/include/c++/11/chrono /usr/include/c++/11/ratio \
  /usr/include/c++/11/bits/parse_numbers.h \
  /usr/include/c++/11/bits/std_mutex.h \
  /usr/include/c++/11/bits/unique_lock.h \
- /program/geant4/11.3.2/include/Geant4/evtdefs.hh \
- /program/geant4/11.3.2/include/Geant4/G4Allocator.hh \
- /usr/include/c++/11/cstddef \
- /program/geant4/11.3.2/include/Geant4/G4AllocatorPool.hh \
- /program/geant4/11.3.2/include/Geant4/G4PrimaryVertex.hh \
- /program/geant4/11.3.2/include/Geant4/G4PrimaryParticle.hh \
- /program/geant4/11.3.2/include/Geant4/G4ThreeVector.hh \
- /program/clhep/2.4.7.1/include/CLHEP/Vector/ThreeVector.h \
- /program/clhep/2.4.7.1/include/CLHEP/Vector/defs.h \
- /program/clhep/2.4.7.1/include/CLHEP/Vector/ThreeVector.icc \
- /program/geant4/11.3.2/include/Geant4/pwdefs.hh \
- /program/geant4/11.3.2/include/Geant4/G4HCofThisEvent.hh \
- /program/geant4/11.3.2/include/Geant4/G4VHitsCollection.hh \
- /program/geant4/11.3.2/include/Geant4/G4DCofThisEvent.hh \
- /program/geant4/11.3.2/include/Geant4/G4VDigiCollection.hh \
- /program/geant4/11.3.2/include/Geant4/G4TrajectoryContainer.hh \
- /program/geant4/11.3.2/include/Geant4/G4VTrajectory.hh \
- /program/geant4/11.3.2/include/Geant4/G4VUserEventInformation.hh \
- /program/geant4/11.3.2/include/Geant4/G4ParticleGun.hh \
- /program/geant4/11.3.2/include/Geant4/G4VPrimaryGenerator.hh \
- /program/geant4/11.3.2/include/Geant4/G4ParticleDefinition.hh \
- /program/geant4/11.3.2/include/Geant4/G4PDefManager.hh \
- /program/geant4/11.3.2/include/Geant4/G4AutoLock.hh \
- /program/geant4/11.3.2/include/Geant4/G4Threading.hh \
  /usr/include/c++/11/condition_variable \
  /usr/include/c++/11/bits/shared_ptr.h \
  /usr/include/c++/11/bits/shared_ptr_base.h \
@@ -271,17 +248,51 @@ CMakeFiles/calib.dir/src/PrimaryGeneratorAction.cc.o: \
  /usr/include/c++/11/bits/atomic_futex.h \
  /usr/include/c++/11/bits/std_thread.h /usr/include/c++/11/thread \
  /usr/include/c++/11/bits/this_thread_sleep.h \
+ /program/geant4/11.3.2/include/Geant4/pwdefs.hh \
  /usr/include/c++/11/stdlib.h \
  /program/clhep/2.4.7.1/include/CLHEP/Units/PhysicalConstants.h \
  /program/clhep/2.4.7.1/include/CLHEP/Units/defs.h \
  /program/clhep/2.4.7.1/include/CLHEP/Units/SystemOfUnits.h \
  /program/geant4/11.3.2/include/Geant4/G4ParticleDefinition.icc \
+ /home/sejunkang/new_calib/include/PrimaryGeneratorAction.hh \
+ /program/geant4/11.3.2/include/Geant4/G4VUserPrimaryGeneratorAction.hh \
+ /program/geant4/11.3.2/include/Geant4/G4ParticleGun.hh \
+ /program/geant4/11.3.2/include/Geant4/G4VPrimaryGenerator.hh \
+ /program/geant4/11.3.2/include/Geant4/G4ThreeVector.hh \
+ /program/clhep/2.4.7.1/include/CLHEP/Vector/ThreeVector.h \
+ /program/clhep/2.4.7.1/include/CLHEP/Vector/defs.h \
+ /program/clhep/2.4.7.1/include/CLHEP/Vector/ThreeVector.icc \
+ /program/geant4/11.3.2/include/Geant4/G4PrimaryVertex.hh \
+ /program/geant4/11.3.2/include/Geant4/G4Allocator.hh \
+ /usr/include/c++/11/cstddef \
+ /program/geant4/11.3.2/include/Geant4/G4AllocatorPool.hh \
+ /program/geant4/11.3.2/include/Geant4/G4PrimaryParticle.hh \
  /program/geant4/11.3.2/include/Geant4/G4ParticleMomentum.hh \
+ /program/geant4/11.3.2/include/Geant4/G4Event.hh /usr/include/c++/11/set \
+ /usr/include/c++/11/bits/stl_set.h \
+ /usr/include/c++/11/bits/stl_multiset.h \
+ /program/geant4/11.3.2/include/Geant4/evtdefs.hh \
+ /program/geant4/11.3.2/include/Geant4/G4HCofThisEvent.hh \
+ /program/geant4/11.3.2/include/Geant4/G4VHitsCollection.hh \
+ /program/geant4/11.3.2/include/Geant4/G4DCofThisEvent.hh \
+ /program/geant4/11.3.2/include/Geant4/G4VDigiCollection.hh \
+ /program/geant4/11.3.2/include/Geant4/G4TrajectoryContainer.hh \
+ /program/geant4/11.3.2/include/Geant4/G4VTrajectory.hh \
+ /program/geant4/11.3.2/include/Geant4/G4VUserEventInformation.hh \
+ /program/geant4/11.3.2/include/Geant4/G4GenericMessenger.hh \
+ /program/geant4/11.3.2/include/Geant4/G4AnyMethod.hh \
+ /program/geant4/11.3.2/include/Geant4/G4AnyType.hh \
+ /program/geant4/11.3.2/include/Geant4/G4UIcommand.hh \
+ /program/geant4/11.3.2/include/Geant4/G4ApplicationState.hh \
+ /program/geant4/11.3.2/include/Geant4/G4UIparameter.hh \
+ /program/geant4/11.3.2/include/Geant4/G4UImessenger.hh \
+ /program/geant4/11.3.2/include/Geant4/G4UIdirectory.hh \
  /program/geant4/11.3.2/include/Geant4/G4SystemOfUnits.hh \
+ /program/geant4/11.3.2/include/Geant4/G4ThreeVector.hh \
+ /program/geant4/11.3.2/include/Geant4/G4ParticleDefinition.hh \
  /program/geant4/11.3.2/include/Geant4/G4ParticleTable.hh \
  /program/geant4/11.3.2/include/Geant4/G4ParticleTableIterator.hh \
  /program/geant4/11.3.2/include/Geant4/G4ParticleTable.icc \
- /program/geant4/11.3.2/include/Geant4/G4Gamma.hh \
  /program/geant4/11.3.2/include/Geant4/G4RandomTools.hh \
  /program/geant4/11.3.2/include/Geant4/G4RandomDirection.hh \
  /program/geant4/11.3.2/include/Geant4/Randomize.hh \
@@ -359,5 +370,7 @@ CMakeFiles/calib.dir/src/PrimaryGeneratorAction.cc.o: \
  /program/geant4/11.3.2/include/Geant4/G4TwoVector.hh \
  /program/clhep/2.4.7.1/include/CLHEP/Vector/TwoVector.h \
  /program/clhep/2.4.7.1/include/CLHEP/Vector/TwoVector.icc \
- /home/sejunkang/calib/include/beam.hh \
- /home/sejunkang/calib/include/dist.hh
+ /program/geant4/11.3.2/include/Geant4/G4Geantino.hh \
+ /program/geant4/11.3.2/include/Geant4/G4IonTable.hh \
+ /program/geant4/11.3.2/include/Geant4/G4Ions.hh \
+ /program/geant4/11.3.2/include/Geant4/G4ParticleTable.hh

@@ -1,5 +1,5 @@
 CMakeFiles/calib.dir/src/DetectorConstruction.cc.o: \
- /home/sejunkang/calib/src/DetectorConstruction.cc \
+ /home/sejunkang/new_calib/src/DetectorConstruction.cc \
  /usr/include/stdc-predef.h \
  /program/geant4/11.3.2/include/Geant4/G4SystemOfUnits.hh \
  /program/clhep/2.4.7.1/include/CLHEP/Units/SystemOfUnits.h \
@@ -345,86 +345,26 @@ CMakeFiles/calib.dir/src/DetectorConstruction.cc.o: \
  /program/geant4/11.3.2/include/Geant4/G4VPhysicalVolume.icc \
  /program/geant4/11.3.2/include/Geant4/G4LogicalVolume.icc \
  /program/geant4/11.3.2/include/Geant4/G4PVPlacement.hh \
- /home/sejunkang/calib/include/DetectorConstruction.hh \
+ /home/sejunkang/new_calib/include/DetectorConstruction.hh \
  /program/geant4/11.3.2/include/Geant4/G4VUserDetectorConstruction.hh \
  /program/geant4/11.3.2/include/Geant4/G4VPhysicalVolume.hh \
- /program/geant4/11.3.2/include/Geant4/G4MultiFunctionalDetector.hh \
- /program/geant4/11.3.2/include/Geant4/G4HCofThisEvent.hh \
- /program/geant4/11.3.2/include/Geant4/G4Allocator.hh \
- /usr/include/c++/11/cstddef \
- /program/geant4/11.3.2/include/Geant4/G4AllocatorPool.hh \
- /program/geant4/11.3.2/include/Geant4/G4VHitsCollection.hh \
- /program/geant4/11.3.2/include/Geant4/G4Step.hh \
- /program/geant4/11.3.2/include/Geant4/G4StepPoint.hh \
- /program/geant4/11.3.2/include/Geant4/G4SteppingControl.hh \
- /program/geant4/11.3.2/include/Geant4/G4StepStatus.hh \
- /program/geant4/11.3.2/include/Geant4/G4TouchableHandle.hh \
- /program/geant4/11.3.2/include/Geant4/G4VTouchable.hh \
- /program/geant4/11.3.2/include/Geant4/G4TouchableHistory.hh \
- /program/geant4/11.3.2/include/Geant4/G4NavigationHistory.hh \
- /program/geant4/11.3.2/include/Geant4/G4AffineTransform.hh \
- /program/geant4/11.3.2/include/Geant4/G4AffineTransform.icc \
- /program/geant4/11.3.2/include/Geant4/G4NavigationLevel.hh \
- /program/geant4/11.3.2/include/Geant4/G4NavigationLevelRep.hh \
- /program/geant4/11.3.2/include/Geant4/G4NavigationLevelRep.icc \
- /program/geant4/11.3.2/include/Geant4/G4NavigationLevel.icc \
- /program/geant4/11.3.2/include/Geant4/G4NavigationHistoryPool.hh \
- /program/geant4/11.3.2/include/Geant4/G4NavigationHistory.icc \
- /program/geant4/11.3.2/include/Geant4/G4LogicalVolume.hh \
- /program/geant4/11.3.2/include/Geant4/G4TouchableHistory.icc \
- /program/geant4/11.3.2/include/Geant4/G4ReferenceCountedHandle.hh \
- /program/geant4/11.3.2/include/Geant4/G4StepPoint.icc \
- /program/geant4/11.3.2/include/Geant4/G4TrackVector.hh \
- /program/geant4/11.3.2/include/Geant4/G4Step.icc \
- /program/geant4/11.3.2/include/Geant4/G4Track.hh \
- /program/geant4/11.3.2/include/Geant4/trkdefs.hh \
- /program/geant4/11.3.2/include/Geant4/G4DynamicParticle.hh \
- /program/geant4/11.3.2/include/Geant4/G4ElectronOccupancy.hh \
- /program/geant4/11.3.2/include/Geant4/pwdefs.hh \
- /program/geant4/11.3.2/include/Geant4/G4LorentzVector.hh \
- /program/geant4/11.3.2/include/Geant4/G4ParticleDefinition.hh \
- /program/geant4/11.3.2/include/Geant4/G4PDefManager.hh \
- /usr/include/c++/11/stdlib.h \
- /program/geant4/11.3.2/include/Geant4/G4ParticleDefinition.icc \
- /program/geant4/11.3.2/include/Geant4/G4ParticleMomentum.hh \
- /program/geant4/11.3.2/include/Geant4/G4DynamicParticle.icc \
- /program/geant4/11.3.2/include/Geant4/G4TrackStatus.hh \
- /program/geant4/11.3.2/include/Geant4/G4VUserTrackInformation.hh \
- /program/geant4/11.3.2/include/Geant4/G4PhysicsModelCatalog.hh \
- /program/geant4/11.3.2/include/Geant4/G4Track.icc \
- /program/geant4/11.3.2/include/Geant4/G4VHit.hh \
- /program/geant4/11.3.2/include/Geant4/G4VReadOutGeometry.hh \
- /program/geant4/11.3.2/include/Geant4/G4SensitiveVolumeList.hh \
- /program/geant4/11.3.2/include/Geant4/G4VSensitiveDetector.hh \
- /program/geant4/11.3.2/include/Geant4/G4CollectionNameVector.hh \
- /program/geant4/11.3.2/include/Geant4/G4VSDFilter.hh \
- /program/geant4/11.3.2/include/Geant4/G4SDManager.hh \
- /program/geant4/11.3.2/include/Geant4/G4HCtable.hh \
- /program/geant4/11.3.2/include/Geant4/G4SDStructure.hh \
- /program/geant4/11.3.2/include/Geant4/G4PSEnergyDeposit.hh \
- /program/geant4/11.3.2/include/Geant4/G4VPrimitivePlotter.hh \
- /program/geant4/11.3.2/include/Geant4/G4VPrimitiveScorer.hh \
- /program/geant4/11.3.2/include/Geant4/G4MultiFunctionalDetector.hh \
- /program/geant4/11.3.2/include/Geant4/G4THitsMap.hh \
- /program/geant4/11.3.2/include/Geant4/G4THitsCollection.hh \
- /program/geant4/11.3.2/include/Geant4/G4SDParticleFilter.hh \
  /program/geant4/11.3.2/include/Geant4/G4Colour.hh \
  /program/geant4/11.3.2/include/Geant4/G4VisAttributes.hh \
  /program/geant4/11.3.2/include/Geant4/graphics_reps_defs.hh \
  /program/geant4/11.3.2/include/Geant4/G4Colour.hh \
  /program/geant4/11.3.2/include/Geant4/G4Color.hh \
  /program/geant4/11.3.2/include/Geant4/G4VisAttributes.icc \
- /program/geant4/11.3.2/include/Geant4/G4SubtractionSolid.hh \
- /program/geant4/11.3.2/include/Geant4/G4BooleanSolid.hh \
- /program/geant4/11.3.2/include/Geant4/G4DisplacedSolid.hh \
- /program/geant4/11.3.2/include/Geant4/G4VBooleanProcessor.hh \
- /program/geant4/11.3.2/include/Geant4/G4BooleanSolid.icc \
  /program/geant4/11.3.2/include/Geant4/G4LogicalBorderSurface.hh \
  /program/geant4/11.3.2/include/Geant4/G4LogicalSurface.hh \
  /program/geant4/11.3.2/include/Geant4/G4LogicalSurface.icc \
  /program/geant4/11.3.2/include/Geant4/G4LogicalBorderSurface.icc \
  /program/geant4/11.3.2/include/Geant4/G4OpBoundaryProcess.hh \
  /program/geant4/11.3.2/include/Geant4/G4OpticalPhoton.hh \
+ /program/geant4/11.3.2/include/Geant4/G4ParticleDefinition.hh \
+ /program/geant4/11.3.2/include/Geant4/G4PDefManager.hh \
+ /program/geant4/11.3.2/include/Geant4/pwdefs.hh \
+ /usr/include/c++/11/stdlib.h \
+ /program/geant4/11.3.2/include/Geant4/G4ParticleDefinition.icc \
  /program/geant4/11.3.2/include/Geant4/G4OpticalSurface.hh \
  /program/geant4/11.3.2/include/Geant4/G4Physics2DVector.hh \
  /program/geant4/11.3.2/include/Geant4/G4Physics2DVector.icc \
@@ -498,9 +438,53 @@ CMakeFiles/calib.dir/src/DetectorConstruction.cc.o: \
  /program/geant4/11.3.2/include/Geant4/G4PhysicsTable.hh \
  /program/geant4/11.3.2/include/Geant4/G4PhysicsTable.icc \
  /program/geant4/11.3.2/include/Geant4/G4VParticleChange.hh \
+ /program/geant4/11.3.2/include/Geant4/G4TrackStatus.hh \
+ /program/geant4/11.3.2/include/Geant4/G4SteppingControl.hh \
+ /program/geant4/11.3.2/include/Geant4/G4Step.hh \
+ /program/geant4/11.3.2/include/Geant4/G4StepPoint.hh \
+ /program/geant4/11.3.2/include/Geant4/G4Allocator.hh \
+ /usr/include/c++/11/cstddef \
+ /program/geant4/11.3.2/include/Geant4/G4AllocatorPool.hh \
+ /program/geant4/11.3.2/include/Geant4/G4StepStatus.hh \
+ /program/geant4/11.3.2/include/Geant4/G4TouchableHandle.hh \
+ /program/geant4/11.3.2/include/Geant4/G4VTouchable.hh \
+ /program/geant4/11.3.2/include/Geant4/G4TouchableHistory.hh \
+ /program/geant4/11.3.2/include/Geant4/G4NavigationHistory.hh \
+ /program/geant4/11.3.2/include/Geant4/G4AffineTransform.hh \
+ /program/geant4/11.3.2/include/Geant4/G4AffineTransform.icc \
+ /program/geant4/11.3.2/include/Geant4/G4NavigationLevel.hh \
+ /program/geant4/11.3.2/include/Geant4/G4NavigationLevelRep.hh \
+ /program/geant4/11.3.2/include/Geant4/G4NavigationLevelRep.icc \
+ /program/geant4/11.3.2/include/Geant4/G4NavigationLevel.icc \
+ /program/geant4/11.3.2/include/Geant4/G4NavigationHistoryPool.hh \
+ /program/geant4/11.3.2/include/Geant4/G4NavigationHistory.icc \
+ /program/geant4/11.3.2/include/Geant4/G4LogicalVolume.hh \
+ /program/geant4/11.3.2/include/Geant4/G4TouchableHistory.icc \
+ /program/geant4/11.3.2/include/Geant4/G4ReferenceCountedHandle.hh \
+ /program/geant4/11.3.2/include/Geant4/G4StepPoint.icc \
+ /program/geant4/11.3.2/include/Geant4/G4TrackVector.hh \
+ /program/geant4/11.3.2/include/Geant4/G4Step.icc \
+ /program/geant4/11.3.2/include/Geant4/G4Track.hh \
+ /program/geant4/11.3.2/include/Geant4/trkdefs.hh \
+ /program/geant4/11.3.2/include/Geant4/G4DynamicParticle.hh \
+ /program/geant4/11.3.2/include/Geant4/G4ElectronOccupancy.hh \
+ /program/geant4/11.3.2/include/Geant4/G4LorentzVector.hh \
+ /program/geant4/11.3.2/include/Geant4/G4ParticleMomentum.hh \
+ /program/geant4/11.3.2/include/Geant4/G4DynamicParticle.icc \
+ /program/geant4/11.3.2/include/Geant4/G4VUserTrackInformation.hh \
+ /program/geant4/11.3.2/include/Geant4/G4PhysicsModelCatalog.hh \
+ /program/geant4/11.3.2/include/Geant4/G4Track.icc \
  /program/geant4/11.3.2/include/Geant4/G4VParticleChange.icc \
  /program/geant4/11.3.2/include/Geant4/G4ForceCondition.hh \
  /program/geant4/11.3.2/include/Geant4/G4GPILSelection.hh \
  /program/geant4/11.3.2/include/Geant4/G4ParticleChange.hh \
  /program/geant4/11.3.2/include/Geant4/G4ParticleChange.icc \
- /program/geant4/11.3.2/include/Geant4/G4ProcessType.hh
+ /program/geant4/11.3.2/include/Geant4/G4ProcessType.hh \
+ /program/geant4/11.3.2/include/Geant4/G4UserLimits.hh \
+ /program/geant4/11.3.2/include/Geant4/G4UserLimits.icc \
+ /program/geant4/11.3.2/include/Geant4/G4SubtractionSolid.hh \
+ /program/geant4/11.3.2/include/Geant4/G4BooleanSolid.hh \
+ /program/geant4/11.3.2/include/Geant4/G4DisplacedSolid.hh \
+ /program/geant4/11.3.2/include/Geant4/G4VBooleanProcessor.hh \
+ /program/geant4/11.3.2/include/Geant4/G4BooleanSolid.icc \
+ /program/geant4/11.3.2/include/Geant4/G4UnionSolid.hh

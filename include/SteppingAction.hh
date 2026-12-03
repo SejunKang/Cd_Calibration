@@ -6,15 +6,18 @@
 
 class EventAction;
 
-class SteppingAction : public G4UserSteppingAction
+class SteppingAction: public G4UserSteppingAction
 {
-	public:
-		SteppingAction(EventAction* EA);	//Connect to EventAction
-		virtual ~SteppingAction();
-		virtual void UserSteppingAction(const G4Step* step);
+  public:
+	SteppingAction(EventAction* event);
+	virtual ~SteppingAction();
 
-	private:
-		EventAction *m_EA;
+	virtual void UserSteppingAction(const G4Step* step);
+    
+
+  private:
+	EventAction* fEvent;
+
 };
 
 #endif

@@ -1,8 +1,5 @@
-#Running in batch mode without graphic
-#Can be executed in UI using /control/execute run.mac
-
+/process/had/rdm/thresholdForVeryLongDecayTime 10000 year
 /run/initialize
-
-#1000 X-ray beams
-/run/beamOn 1000
-
+/gun/zpos POS
+/analysis/setFileName output_POS.root
+/run/beamOn NUM

@@ -1,4 +1,4 @@
-CMakeFiles/calib.dir/main.cc.o: /home/sejunkang/calib/main.cc \
+CMakeFiles/calib.dir/main.cc.o: /home/sejunkang/new_calib/main.cc \
  /usr/include/stdc-predef.h \
  /program/geant4/11.3.2/include/Geant4/G4RunManagerFactory.hh \
  /program/geant4/11.3.2/include/Geant4/G4MTRunManager.hh \
@@ -553,6 +553,16 @@ CMakeFiles/calib.dir/main.cc.o: /home/sejunkang/calib/main.cc \
  /program/geant4/11.3.2/include/Geant4/G4UIcommandStatus.hh \
  /program/geant4/11.3.2/include/Geant4/G4VStateDependent.hh \
  /program/geant4/11.3.2/include/Geant4/icomsdefs.hh \
+ /home/sejunkang/new_calib/include/DetectorConstruction.hh \
+ /program/geant4/11.3.2/include/Geant4/G4VUserDetectorConstruction.hh \
+ /program/geant4/11.3.2/include/Geant4/G4VPhysicalVolume.hh \
+ /home/sejunkang/new_calib/include/ActionInitialization.hh \
+ /program/geant4/11.3.2/include/Geant4/G4VUserActionInitialization.hh \
+ /home/sejunkang/new_calib/include/RunAction.hh \
+ /program/geant4/11.3.2/include/Geant4/G4UserRunAction.hh \
+ /program/geant4/11.3.2/include/Geant4/G4Run.hh \
+ /program/geant4/11.3.2/include/Geant4/globals.hh \
+ /program/geant4/11.3.2/include/Geant4/G4String.hh \
  /program/geant4/11.3.2/include/Geant4/G4VisExecutive.hh \
  /program/geant4/11.3.2/include/Geant4/G4VisManager.hh \
  /program/geant4/11.3.2/include/Geant4/G4VVisManager.hh \
@@ -672,6 +682,7 @@ CMakeFiles/calib.dir/main.cc.o: /home/sejunkang/calib/main.cc \
  /program/geant4/11.3.2/include/Geant4/G4OpenGLQt.hh \
  /program/geant4/11.3.2/include/Geant4/G4OpenGLStoredQt.hh \
  /program/geant4/11.3.2/include/Geant4/G4RayTracerX.hh \
+ /program/geant4/11.3.2/include/Geant4/G4Qt3D.hh \
  /program/geant4/11.3.2/include/Geant4/G4ToolsSGX11GLES.hh \
  /program/geant4/11.3.2/include/Geant4/G4ToolsSGX11ZB.hh \
  /program/geant4/11.3.2/include/Geant4/G4ToolsSGXtGLES.hh \
@@ -687,11 +698,7 @@ CMakeFiles/calib.dir/main.cc.o: /home/sejunkang/calib/main.cc \
  /program/geant4/11.3.2/include/Geant4/G4UIbatch.hh \
  /program/geant4/11.3.2/include/Geant4/G4UIExecutive.hh \
  /program/geant4/11.3.2/include/Geant4/G4VUIshell.hh \
- /program/geant4/11.3.2/include/Geant4/Randomize.hh \
- /home/sejunkang/calib/include/DetectorConstruction.hh \
- /program/geant4/11.3.2/include/Geant4/G4VUserDetectorConstruction.hh \
- /program/geant4/11.3.2/include/Geant4/G4VPhysicalVolume.hh \
- /home/sejunkang/calib/include/MyPhysicsList.hh \
+ /home/sejunkang/new_calib/include/PhysicsList.hh \
  /program/geant4/11.3.2/include/Geant4/G4VModularPhysicsList.hh \
  /program/geant4/11.3.2/include/Geant4/G4VPhysicsConstructor.hh \
  /program/geant4/11.3.2/include/Geant4/G4PhysicsListHelper.hh \
@@ -705,8 +712,124 @@ CMakeFiles/calib.dir/main.cc.o: /home/sejunkang/calib/main.cc \
  /program/geant4/11.3.2/include/Geant4/G4MaterialCutsCouple.hh \
  /program/geant4/11.3.2/include/Geant4/G4ProductionCuts.hh \
  /program/geant4/11.3.2/include/Geant4/G4MCCIndexConversionTable.hh \
- /home/sejunkang/calib/include/ActionInitialization.hh \
- /program/geant4/11.3.2/include/Geant4/G4VUserActionInitialization.hh \
- /home/sejunkang/calib/include/RunAction.hh \
- /program/geant4/11.3.2/include/Geant4/G4UserRunAction.hh \
- /program/geant4/11.3.2/include/Geant4/G4Run.hh
+ /program/geant4/11.3.2/include/Geant4/G4EmStandardPhysics.hh \
+ /program/geant4/11.3.2/include/Geant4/G4OpticalPhysics.hh \
+ /program/geant4/11.3.2/include/Geant4/G4OpticalParameters.hh \
+ /program/geant4/11.3.2/include/Geant4/G4DecayPhysics.hh \
+ /program/geant4/11.3.2/include/Geant4/G4Decay.hh \
+ /program/geant4/11.3.2/include/Geant4/G4VRestDiscreteProcess.hh \
+ /program/geant4/11.3.2/include/Geant4/G4ParticleChangeForDecay.hh \
+ /program/geant4/11.3.2/include/Geant4/G4DecayProcessType.hh \
+ /program/geant4/11.3.2/include/Geant4/G4RadioactiveDecayPhysics.hh \
+ /program/geant4/11.3.2/include/Geant4/G4Cerenkov.hh \
+ /program/geant4/11.3.2/include/Geant4/G4AnalysisManager.hh \
+ /program/geant4/11.3.2/include/Geant4/G4GenericAnalysisManager.hh \
+ /program/geant4/11.3.2/include/Geant4/G4ToolsAnalysisManager.hh \
+ /program/geant4/11.3.2/include/Geant4/G4VAnalysisManager.hh \
+ /program/geant4/11.3.2/include/Geant4/G4AnalysisManagerState.hh \
+ /program/geant4/11.3.2/include/Geant4/G4AnalysisVerbose.hh \
+ /program/geant4/11.3.2/include/Geant4/G4AnalysisUtilities.hh \
+ /program/geant4/11.3.2/include/Geant4/G4VTBaseHnManager.hh \
+ /program/geant4/11.3.2/include/Geant4/G4HnInformation.hh \
+ /program/geant4/11.3.2/include/Geant4/G4BinScheme.hh \
+ /program/geant4/11.3.2/include/Geant4/G4Fcn.hh \
+ /program/geant4/11.3.2/include/Geant4/G4VAnalysisManager.icc \
+ /program/geant4/11.3.2/include/Geant4/G4HnManager.hh \
+ /program/geant4/11.3.2/include/Geant4/G4BaseAnalysisManager.hh \
+ /program/geant4/11.3.2/include/Geant4/G4NtupleBookingManager.hh \
+ /program/geant4/11.3.2/include/Geant4/tools/ntuple_booking \
+ /program/geant4/11.3.2/include/Geant4/tools/cids \
+ /program/geant4/11.3.2/include/Geant4/tools/cid \
+ /program/geant4/11.3.2/include/Geant4/tools/typedefs \
+ /program/geant4/11.3.2/include/Geant4/tools/forit \
+ /program/geant4/11.3.2/include/Geant4/G4NtupleBookingManager.icc \
+ /program/geant4/11.3.2/include/Geant4/G4VNtupleManager.hh \
+ /program/geant4/11.3.2/include/Geant4/G4VFileManager.hh \
+ /program/geant4/11.3.2/include/Geant4/G4BaseFileManager.hh \
+ /program/geant4/11.3.2/include/Geant4/G4VTHnFileManager.hh \
+ /program/geant4/11.3.2/include/Geant4/G4TH1ToolsManager.hh \
+ /program/geant4/11.3.2/include/Geant4/G4THnToolsManager.hh \
+ /program/geant4/11.3.2/include/Geant4/G4THnManager.hh \
+ /program/geant4/11.3.2/include/Geant4/G4THnManager.icc \
+ /program/geant4/11.3.2/include/Geant4/G4THnMessenger.hh \
+ /program/geant4/11.3.2/include/Geant4/G4THnToolsManager.icc \
+ /program/geant4/11.3.2/include/Geant4/G4THnMessenger.icc \
+ /program/geant4/11.3.2/include/Geant4/G4Tokenizer.hh \
+ /program/geant4/11.3.2/include/Geant4/G4TH2ToolsManager.hh \
+ /program/geant4/11.3.2/include/Geant4/G4TH3ToolsManager.hh \
+ /program/geant4/11.3.2/include/Geant4/G4TP1ToolsManager.hh \
+ /program/geant4/11.3.2/include/Geant4/G4TP2ToolsManager.hh \
+ /program/geant4/11.3.2/include/Geant4/tools/histo/h1d \
+ /program/geant4/11.3.2/include/Geant4/tools/histo/h1 \
+ /program/geant4/11.3.2/include/Geant4/tools/histo/b1 \
+ /program/geant4/11.3.2/include/Geant4/tools/histo/base_histo \
+ /program/geant4/11.3.2/include/Geant4/tools/histo/histo_data \
+ /program/geant4/11.3.2/include/Geant4/tools/histo/axes \
+ /program/geant4/11.3.2/include/Geant4/tools/histo/axis \
+ /program/geant4/11.3.2/include/Geant4/tools/eqT \
+ /program/geant4/11.3.2/include/Geant4/tools/histo/h2d \
+ /program/geant4/11.3.2/include/Geant4/tools/histo/h2 \
+ /program/geant4/11.3.2/include/Geant4/tools/histo/b2 \
+ /program/geant4/11.3.2/include/Geant4/tools/histo/h3d \
+ /program/geant4/11.3.2/include/Geant4/tools/histo/h3 \
+ /program/geant4/11.3.2/include/Geant4/tools/histo/b3 \
+ /program/geant4/11.3.2/include/Geant4/tools/histo/p1d \
+ /program/geant4/11.3.2/include/Geant4/tools/histo/p1 \
+ /program/geant4/11.3.2/include/Geant4/tools/histo/profile_data \
+ /program/geant4/11.3.2/include/Geant4/tools/histo/p2d \
+ /program/geant4/11.3.2/include/Geant4/tools/histo/p2 \
+ /program/geant4/11.3.2/include/Geant4/G4ToolsAnalysisManager.icc \
+ /program/geant4/11.3.2/include/Geant4/G4GenericAnalysisManager.icc \
+ /program/geant4/11.3.2/include/Geant4/G4GenericFileManager.hh \
+ /program/geant4/11.3.2/include/Geant4/G4GenericFileManager.icc \
+ /program/root/6.32.12/include/TThread.h \
+ /program/root/6.32.12/include/TNamed.h \
+ /program/root/6.32.12/include/TObject.h \
+ /program/root/6.32.12/include/Rtypes.h \
+ /program/root/6.32.12/include/RtypesCore.h \
+ /program/root/6.32.12/include/ROOT/RConfig.hxx \
+ /program/root/6.32.12/include/ROOT/../RVersion.h \
+ /program/root/6.32.12/include/ROOT/../ROOT/RVersion.hxx \
+ /program/root/6.32.12/include/RConfigure.h \
+ /program/root/6.32.12/include/DllImport.h \
+ /program/root/6.32.12/include/strtok.h \
+ /program/root/6.32.12/include/strlcpy.h /usr/include/unistd.h \
+ /usr/include/x86_64-linux-gnu/bits/posix_opt.h \
+ /usr/include/x86_64-linux-gnu/bits/environments.h \
+ /usr/include/x86_64-linux-gnu/bits/confname.h \
+ /usr/include/x86_64-linux-gnu/bits/getopt_posix.h \
+ /usr/include/x86_64-linux-gnu/bits/getopt_core.h \
+ /usr/include/x86_64-linux-gnu/bits/unistd_ext.h \
+ /usr/include/linux/close_range.h \
+ /program/root/6.32.12/include/snprintf.h \
+ /program/root/6.32.12/include/TGenericClassInfo.h \
+ /program/root/6.32.12/include/TSchemaHelper.h \
+ /program/root/6.32.12/include/TIsAProxy.h \
+ /program/root/6.32.12/include/TVirtualIsAProxy.h \
+ /program/root/6.32.12/include/TStorage.h \
+ /program/root/6.32.12/include/TVersionCheck.h \
+ /program/root/6.32.12/include/RVersion.h \
+ /program/root/6.32.12/include/TString.h \
+ /program/root/6.32.12/include/TMathBase.h \
+ /program/root/6.32.12/include/ROOT/TypeTraits.hxx \
+ /usr/include/c++/11/cstdarg /program/root/6.32.12/include/TTimer.h \
+ /program/root/6.32.12/include/TSysEvtHandler.h \
+ /program/root/6.32.12/include/TQObject.h \
+ /program/root/6.32.12/include/TList.h \
+ /program/root/6.32.12/include/TSeqCollection.h \
+ /program/root/6.32.12/include/TCollection.h \
+ /program/root/6.32.12/include/TIterator.h \
+ /program/root/6.32.12/include/TVirtualRWMutex.h \
+ /program/root/6.32.12/include/TVirtualMutex.h \
+ /program/root/6.32.12/include/ROOT/RRangeCast.hxx \
+ /program/root/6.32.12/include/ROOT/RSpan.hxx \
+ /program/root/6.32.12/include/ROOT/span.hxx /usr/include/c++/11/cassert \
+ /program/root/6.32.12/include/TVirtualQConnection.h \
+ /program/root/6.32.12/include/TInterpreter.h \
+ /program/root/6.32.12/include/TDataType.h \
+ /program/root/6.32.12/include/TDictionary.h \
+ /program/root/6.32.12/include/ESTLType.h \
+ /program/root/6.32.12/include/TInterpreterValue.h \
+ /program/root/6.32.12/include/TTime.h \
+ /program/root/6.32.12/include/TCondition.h \
+ /program/root/6.32.12/include/TConditionImp.h

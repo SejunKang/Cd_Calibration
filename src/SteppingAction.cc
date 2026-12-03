@@ -1,17 +1,21 @@
 #include "SteppingAction.hh"
-#include "G4String.hh"
+#include "RunAction.hh"
 #include "G4VPhysicalVolume.hh"
 #include "G4TrackStatus.hh"
 #include "G4Step.hh"
 #include "G4VProcess.hh"
-#include "G4CsvAnalysisManager.hh"
+#include "G4AnalysisManager.hh"
 #include "G4SystemOfUnits.hh"
 #include "G4RunManager.hh"
 #include "G4Event.hh"
-#include "G4LogicalSkinSurface.hh"
-#include "G4TransportationManager.hh"
+#include "G4Track.hh"
+#include "PMTAnalysis.hh"
+#include "TrackingAction.hh"
+#include "G4OpBoundaryProcess.hh"
+#include "G4ProcessManager.hh"
+#include <map>
 
-SteppingAction::SteppingAction(EventAction* EA): G4UserSteppingAction(), m_EA(EA)
+SteppingAction::SteppingAction(EventAction* event) : G4UserSteppingAction(), fEvent(event)
 {
 }
 
@@ -21,123 +25,95 @@ SteppingAction::~SteppingAction()
 
 void SteppingAction::UserSteppingAction(const G4Step* step)
 {
-    G4CsvAnalysisManager* csvAM = G4CsvAnalysisManager::Instance();
+    G4AnalysisManager* AM = G4AnalysisManager::Instance();
+    G4int eventID = G4RunManager::GetRunManager() -> GetCurrentEvent() -> GetEventID();
+    G4int parentID = step -> GetTrack() -> GetParentID();
+    G4Track *track = step -> GetTrack();
+    G4int trackID = track -> GetTrackID();
 
     //Defining particle name
     G4String parName = step -> GetTrack() -> GetDefinition() -> GetParticleName();
 
-    //Defining incident angle with respect to PMT surface
-    //To perform angular acceptance analysis
-    auto incvec = step -> GetDeltaPosition();
-    //PMT normal vector = (0, 1, 0)
-    G4double dotproduct = incvec.getY();
-    G4double vecmag = incvec.mag();
-    G4double Cos = (vecmag != 0.0) ? dotproduct/vecmag : 0.0;
-    
-    //Defining Creator Process
+    //Defining process
     const G4VProcess* creProc = step -> GetTrack() -> GetCreatorProcess();
-    G4String creProcName = (creProc) ? creProc -> GetProcessName() : "Primary";
-
-    //Defining Process for further usage
-    /*
+    G4String creProcName;
+    if (creProc) creProcName = creProc -> GetProcessName();
+    else creProcName = "primary";
     const G4VProcess* proc = step -> GetPostStepPoint() -> GetProcessDefinedStep();
-    G4String procname = (proc) ? proc -> GetProcessName() : "Undefined";    
-    */
+    G4String procName = proc -> GetProcessName();    
 
-    //Define Physical Volume
+    //Defining Physical Volume
+    G4String namePostPV;
+    G4VPhysicalVolume* postPV = step -> GetPostStepPoint() -> GetPhysicalVolume();
+    if (postPV != 0) namePostPV = postPV -> GetName();
+    else namePostPV = "outside";
+
+    G4String namePrePV;
     G4VPhysicalVolume* prePV = step -> GetPreStepPoint() -> GetPhysicalVolume();
-    G4String namePrePV = prePV -> GetName();
-	G4VPhysicalVolume* postPV = step -> GetPostStepPoint() -> GetPhysicalVolume();
-	G4String namePostPV = (postPV != 0) ? postPV -> GetName() : "outside";
+    namePrePV = prePV -> GetName();
 
-    //Define Kinetic Energy
+    //Defining position
+    G4ThreeVector prePos = step -> GetPreStepPoint() -> GetPosition();
+    G4ThreeVector postPos = step -> GetPostStepPoint() -> GetPosition();
+    G4double dx = step -> GetStepLength() /mm;
+
+    //Defining Kinetic Energy
     G4double preKinEgy  = step -> GetPreStepPoint()  -> GetKineticEnergy();
     G4double postKinEgy = step -> GetPostStepPoint() -> GetKineticEnergy();
-    G4double Delegy = (preKinEgy - postKinEgy) /keV;
+    G4double dE = step -> GetTotalEnergyDeposit() /eV;
 
-    //Define Momentum
+    //Defining Momentum
     auto preMomentum = step -> GetPreStepPoint() -> GetMomentum();
     auto postMomentum = step -> GetPostStepPoint() -> GetMomentum();
-    
-    //Other Important Properties to Use
-    G4int ENofStep = G4RunManager::GetRunManager() -> GetCurrentEvent() -> GetEventID();
-    G4Track *track = step -> GetTrack();
-    G4int num = (step -> GetTrack() -> GetCurrentStepNumber() - 1)*0.5; //Calculated the number of total refelctions by (step number before reaching PMT - 1)/2
 
-//-----------------------------------------------------------------------------
-//Surface Model 4 : Introduced in DetectorConstruction.cc
-//-----------------------------------------------------------------------------
-    
-    //Creating Random Reflection for Surface Model 4. 
-    //For the refleted photon momentum direciton theta, 
-    //add a Gaussian random deviation angle phi with mean = 0, sigma = 0.01*theta.
-    //Then rotate this deviated angle for random angle psi to create a conic angle distribution.
-    G4ThreeVector momDir = track -> GetMomentumDirection();
-    
-    //Normal vector of scintillator surface
-    G4ThreeVector normal = step -> GetPreStepPoint() -> GetTouchableHandle()
-                            -> GetHistory() -> GetTopTransform().Inverse().TransformAxis(G4ThreeVector(0., 0., 1.));
-    normal = normal.unit();
+    //Normal vector of PMT surface
+    G4ThreeVector pmtNormal(0.0, 0.0, 1.0);
 
-    //To find the "safe" step length to prevent the step from getting stuck at a surface
-    //And push the reflection point according to the "safe" length
-    //Currently using (0.05 mm)*normal instead of calculating "safety" to save CPU time
-    /*
-    G4double safety = nav -> ComputeSafety(step -> GetPreStepPoint() -> GetPosition());
-    G4double pushDist = std::max(0.5 *mm, 0.5*safety);
-    */
-
-    if (parName == "opticalphoton" && namePrePV == "ScintPV" && namePostPV == "PhysicalWorld")
-    {
-        //Ideal refelction angle theta
-        G4ThreeVector reflectDir = momDir - 2*momDir.dot(normal)*normal;
-        reflectDir = reflectDir.unit();
-        G4double theta = momDir.angle(normal);
-
-        //Add Gaussian noise phi for surface roughness
-        G4double sigma = 0.01*theta;
-        G4double phi = G4RandGauss::shoot(0.0, sigma);
-        G4ThreeVector orthogonalAxis = reflectDir.orthogonal();
-        G4ThreeVector deviatedDir = reflectDir;
-        deviatedDir.rotate(orthogonalAxis, phi); //Rotate reflection direction for phi
-        
-        //Create conic distribution
-        G4double psi = G4UniformRand()*CLHEP::twopi; 
-        deviatedDir.rotate(reflectDir, psi);    //Rotate the deviated direction randomly for psi
-
-        G4ThreeVector newPos = step -> GetPreStepPoint() -> GetPosition() + normal*0.05 *mm;  
-        //Slightly moved the reflection point for (0.05 mm)*normal to prevent the step from getting stuck at a surface.
-
-        //Allocate the newly constructed reflection vector to navigator and set the physical quantities to the new steps
-        track -> SetMomentumDirection(deviatedDir);
-        track -> SetPosition(newPos);
-        G4TransportationManager::GetTransportationManager() -> GetNavigatorForTracking() -> LocateGlobalPointAndSetup(newPos);
-        track -> SetKineticEnergy(preKinEgy);
-        track -> SetTrackStatus(fAlive);      
+    //Boundary process defintion
+    static G4ThreadLocal G4OpBoundaryProcess* boundaryProcess = nullptr;
+    if (!boundaryProcess) {
+        G4ProcessManager* pm = track -> GetDefinition() -> GetProcessManager();
+        G4ProcessVector* pv = pm -> GetProcessList();
+        for (G4int i = 0; i < pv -> entries(); i++) {
+            if ((*pv)[i] -> GetProcessName() == "OpBoundary") {
+                boundaryProcess = dynamic_cast<G4OpBoundaryProcess*>((*pv)[i]);
+                break;
+            }
+        }
     }
 
-//-----------------------------------------------------------------------------
-//
-//-----------------------------------------------------------------------------
+    if (boundaryProcess) {
+        G4OpBoundaryProcessStatus status = boundaryProcess -> GetStatus();
 
-    //Counting Optical Photons
-    if (parName == "opticalphoton" && namePrePV == "ScintPV" && namePostPV == "PMTPhy" && creProcName == "Scintillation")
-    {   
-        //To send to EventAction.cc
-        m_EA -> AddOp();
-        m_EA -> AddRef(num);
-
-        //To add to ntuples
-        csvAM -> FillNtupleDColumn(0,0, postKinEgy /eV);   //Kinetic energy of opticalphotons
-        csvAM -> FillNtupleIColumn(0,1,ENofStep);          //EventID of step
-        csvAM -> FillNtupleDColumn(0,2,Cos);               //Cosine of photon incident angle
-        csvAM -> AddNtupleRow(0);
-   	    step -> GetTrack() -> SetTrackStatus(fStopAndKill); //Prevent photons from multiple tracking inside PMT
+        //Count the number of total reflections
+        if (parName == "opticalphoton") {
+            if (status == FresnelReflection || status == TotalInternalReflection || status == LambertianReflection || 
+                status == LobeReflection || status == SpikeReflection || status == BackScattering) {
+                    TrackingAction::GetPhotonTrackMap()[trackID].ref++;
+            }
+        }
     }
-    
-    //Accumulate dE to get energy deposit
-    if (parName == "gamma")
-    {   
-        m_EA -> AddDeltaE(Delegy);
+
+    //Count the number of the generated optical photons at each event
+    if (parName == "opticalphoton" && track -> GetCurrentStepNumber() == 1 && step -> GetPreStepPoint() -> GetStepStatus() == fUndefined) {
+        fEvent -> AddNum();
+    }
+
+    //Find NPE & total reflections as opticalphotons reach the PMT
+    if (parName == "opticalphoton" && namePostPV == "PMTPhy" && namePrePV == "ScintPV") {
+        TrackingAction::GetPhotonTrackMap()[trackID].hitPMT = true;
+        TrackingAction::GetPhotonTrackMap()[trackID].hitTime = step -> GetPreStepPoint() -> GetGlobalTime();
+        fEvent -> AddHits();
+        fEvent -> AddNPE(PMTAnalysis::GetNPE(preKinEgy, preMomentum, pmtNormal));
+        track -> SetTrackStatus(fStopAndKill);  
+    }
+
+    //Energy deposit of X-rays
+    if (parName == "gamma" && namePrePV == "ScintPV" && namePostPV == "ScintPV") {
+        if (dE >= 0 && dx > 0) {
+            auto& GammaData = TrackingAction::GetGammaTrackMap()[trackID];
+		    GammaData.totaldE += dE;
+		    GammaData.totaldx += dx;
+        }
     }
 }
