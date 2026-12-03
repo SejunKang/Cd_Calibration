@@ -4,5 +4,5 @@
 .*.sw?
 
 build/*
-!build/Addup.cc
+!build/*.cc
 !build/*.sh
